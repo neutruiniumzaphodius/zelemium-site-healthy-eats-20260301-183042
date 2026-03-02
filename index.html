@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthy Eats – Fresh Organic Meals Delivered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#228B22;
+  --color-secondary:#A0522D;
+  --color-accent:#FFD700;
+  --color-bg:#F5F5DC;
+  --color-text:#333333;
+  --color-muted:#777777;
+  --color-white:#FFFFFF;
+  --font-heading:'Montserrat',system-ui;
+  --font-body:'Open Sans',system-ui;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+  --space-8:64px;
+  --radius-sm:4px;
+  --radius-md:8px;
+  --radius-lg:12px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.12);
+  --shadow-md:0 4px 6px rgba(0,0,0,0.15);
+  --shadow-lg:0 10px 20px rgba(0,0,0,0.2);
+  --transition-fast:150ms ease;
+  --transition-medium:300ms ease;
+}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--color-text);
+  background:var(--color-bg);
+  line-height:1.5;
+}
+a{color:var(--color-primary);text-decoration:none;}
+a:hover,a:focus-visible{text-decoration:underline;}
+h1,h2,h3{font-family:var(--font-heading);font-weight:700;margin:0;}
+h1{font-size:clamp(2.5rem,6vw,3.5rem);}
+h2{font-size:clamp(2rem,5vw,2.75rem);}
+h3{font-size:clamp(1.5rem,4vw,2.25rem);}
+p,li{font-size:clamp(1rem,2.5vw,1.125rem);}
+small{font-size:clamp(0.75rem,2vw,0.875rem);}
+.container{max-width:1280px;margin:auto;padding:0 var(--space-4);}
+.skip-link{
+  position:absolute;
+  left:-999px;
+  top:0;
+  background:#000;
+  color:#fff;
+  padding:var(--space-2) var(--space-3);
+  z-index:100;
+}
+.skip-link:focus-visible{
+  left:var(--space-4);
+}
+header{
+  background:var(--color-white);
+  box-shadow:var(--shadow-sm);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:var(--space-3) 0;
+}
+.logo{font-size:1.5rem;font-weight:700;color:var(--color-primary);}
+#nav-toggle{
+  background:none;
+  border:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+}
+#nav-toggle i{width:24px;height:24px;color:var(--color-primary);}
+#nav-menu{
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  background:var(--color-white);
+  transform:translateX(-100%);
+  transition:transform var(--transition-medium);
+}
+#nav-menu ul{list-style:none;margin:0;padding:var(--space-4);}
+#nav-menu li{margin-bottom:var(--space-3);}
+#nav-menu a{
+  display:block;
+  padding:var(--space-2);
+  font-weight:600;
+  color:var(--color-text);
+}
+#nav-menu a:hover,#nav-menu a:focus-visible{background:var(--color-bg);}
+#nav-toggle[aria-expanded="true"] + #nav-menu{transform:translateX(0);}
+.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:var(--space-3) var(--space-5);
+  font-family:var(--font-heading);
+  font-weight:600;
+  border:none;
+  border-radius:var(--radius-md);
+  cursor:pointer;
+  transition:background var(--transition-fast),transform var(--transition-fast);
+}
+.button-primary{
+  background:var(--color-primary);
+  color:var(--color-white);
+}
+.button-primary:hover,.button-primary:focus-visible{
+  background:#1e7a1e;
+  transform:translateY(-2px);
+}
+.button-secondary{
+  background:var(--color-accent);
+  color:var(--color-primary);
+}
+.button-secondary:hover,.button-secondary:focus-visible{
+  background:#e6c200;
+  transform:translateY(-2px);
+}
+.hero-section{
+  position:relative;
+  color:var(--color-text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:80vh;
+  background-image:url('https://picsum.photos/1920/1080?food=2');
+  background-size:cover;
+  background-position:center;
+}
+.hero-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to bottom,rgba(245,245,220,0.6),rgba(245,245,220,0.9));
+}
+.hero-content{
+  position:relative;
+  max-width:600px;
+  padding:var(--space-6);
+}
+.hero-title{margin-bottom:var(--space-3);}
+.hero-tagline{margin-bottom:var(--space-2);font-weight:600;}
+.hero-sub{margin-bottom:var(--space-5);}
+.hero-cta{display:flex;flex-direction:column;gap:var(--space-3);}
+@media(min-width:640px){
+  .hero-cta{flex-direction:row;justify-content:center;}
+}
+.about-section{
+  background:var(--color-bg);
+  padding:var(--space-6) 0;
+}
+.about-grid{
+  display:grid;
+  gap:var(--space-6);
+}
+@media(min-width:768px){
+  .about-grid{grid-template-columns:1fr 1fr;}
+}
+.about-text h2{margin-bottom:var(--space-4);}
+.key-points{list-style:disc;padding-left:var(--space-5);}
+.about-image img{width:100%;border-radius:var(--radius-lg);}
+.menu-section,.custom-section,.testimonials-section,.contact-section{
+  padding:var(--space-6) 0;
+}
+.section-title{
+  text-align:center;
+  margin-bottom:var(--space-5);
+}
+.menu-grid,.testimonials-grid,.gallery-grid{
+  display:grid;
+  gap:var(--space-5);
+}
+@media(min-width:640px){
+  .menu-grid,.testimonials-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(min-width:1024px){
+  .menu-grid,.testimonials-grid{grid-template-columns:repeat(3,1fr);}
+}
+.card{
+  background:var(--color-white);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  transition:box-shadow var(--transition-medium);
+}
+.card:hover,.card:focus-within{box-shadow:var(--shadow-md);}
+.card-image{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+.card-content{padding:var(--space-4);}
+.filter-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-3);
+  justify-content:center;
+  margin-bottom:var(--space-5);
+}
+.filter-btn{
+  font-size:0.9rem;
+}
+.filter-item{transition:transform var(--transition-medium),opacity var(--transition-medium);}
+.filter-item.hidden{display:none;}
+.gallery-grid{grid-template-columns:1fr;}
+@media(min-width:640px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(min-width:768px){
+  .gallery-grid{grid-template-columns:repeat(3,1fr);}
+}
+.newsletter-form{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:var(--space-3);
+}
+.newsletter-form input{width:100%;max-width:320px;}
+.form-message{margin-top:var(--space-3);font-weight:600;}
+.form-message.success{color:green;}
+.form-message.error{color:#d32f2f;}
+.visually-hidden{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  border:0;
+}
+.footer-section{
+  background:var(--color-primary);
+  color:var(--color-white);
+  padding:var(--space-6) 0;
+}
+.footer-grid{
+  display:grid;
+  gap:var(--space-5);
+  text-align:center;
+}
+@media(min-width:640px){
+  .footer-grid{grid-template-columns:repeat(3,1fr);text-align:left;}
+}
+.footer-brand h3{margin:0;}
+.footer-nav ul{list-style:none;padding:0;margin:0;display:flex;gap:var(--space-4);justify-content:center;}
+@media(min-width:640px){
+  .footer-nav ul{justify-content:flex-start;}
+}
+.footer-nav a{color:var(--color-white);}
+.footer-social a{margin:0 var(--space-2);}
+.footer-social i{width:24px;height:24px;stroke:var(--color-white);}
+@media(min-width:768px){
+  .gallery-grid{grid-template-columns:repeat(3,1fr);}
+}
+.input{
+  width:100%;
+  max-width:320px;
+  padding:var(--space-3);
+  border:1px solid var(--color-muted);
+  border-radius:var(--radius-md);
+}
+.input:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px;}
+.button{min-height:44px;}
+:focus-visible{
+  outline:3px solid var(--color-accent);
+  outline-offset:2px;
+}
+.animate{
+  opacity:0;
+  transform:translateY(20px);
+}
+.animate-in{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+<body>
+<a href="#hero" class="skip-link">Skip to main content</a>
+<header>
+  <nav role="navigation" aria-label="Primary">
+    <div class="logo">Healthy Eats</div>
+    <button id="nav-toggle" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+    <div id="nav-menu" aria-hidden="true">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#customization">Customize</a></li>
+        <li><a href="#contact">Newsletter</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="hero" class="hero-section" role="banner">
+    <div class="hero-content animate">
+      <h1 class="hero-title">Fresh Organic Meals Delivered</h1>
+      <p class="hero-tagline">Taste the goodness of nature</p>
+      <p class="hero-sub">Delicious, nutritious, and sustainably sourced meals at your doorstep.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="button button-primary">Explore Menu</a>
+        <a href="#customization" class="button button-secondary">Customize</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section" role="region" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2 id="about-title">Our Story</h2>
+        <p>At Healthy Eats, we believe that wholesome food should be accessible, convenient, and delightful. Our chefs craft seasonal menus using locally sourced, organic ingredients, ensuring every bite is packed with flavor and nutrition.</p>
+        <ul class="key-points">
+          <li>Farm‑to‑table sourcing</li>
+          <li>Seasonal, chef‑curated recipes</li>
+          <li>Eco‑friendly packaging</li>
+          <li>Transparent nutritional info</li>
+        </ul>
+      </div>
+      <div class="about-image">
+        <img src="https://picsum.photos/800/600?food=3" alt="Fresh vegetables and herbs on a wooden board" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-section" role="region" aria-labelledby="menu-title">
+    <h2 class="section-title animate" id="menu-title">Seasonal Menu</h2>
+    <div class="container menu-grid">
+      <article class="card animate">
+        <img src="https://picsum.photos/600/400?food=4" alt="Grilled salmon with lemon herb sauce" class="card-image" loading="lazy">
+        <div class="card-content">
+          <h3>Herb‑Crusted Salmon</h3>
+          <p>Wild‑caught salmon with a fresh lemon‑herb glaze, served with quinoa and seasonal vegetables.</p>
+        </div>
+      </article>
+      <article class="card animate">
+        <img src="https://picsum.photos/600/400?food=5" alt="Quinoa bowl with roasted vegetables and avocado" class="card-image" loading="lazy">
+        <div class="card-content">
+          <h3>Quinoa Power Bowl</h3>
+          <p>Protein‑rich quinoa tossed with roasted root vegetables, avocado, and a light tahini drizzle.</p>
+        </div>
+      </article>
+      <article class="card animate">
+        <img src="https://picsum.photos/600/400?food=6" alt="Vegan lentil stew with fresh herbs" class="card-image" loading="lazy">
+        <div class="card-content">
+          <h3>Hearty Lentil Stew</h3>
+          <p>Slow‑cooked lentils with carrots, celery, and aromatic herbs, served with whole‑grain bread.</p>
+        </div>
+      </article>
+      <article class="card animate">
+        <img src="https://picsum.photos/600/400?food=7" alt="Grilled chicken with roasted sweet potatoes" class="card-image" loading="lazy">
+        <div class="card-content">
+          <h3>Spiced Chicken Plate</h3>
+          <p>Free‑range chicken breast seasoned with cumin and paprika, paired with sweet potato wedges.</p>
+        </div>
+      </article>
+      <article class="card animate">
+        <img src="https://picsum.photos/600/400?food=8" alt="Vegan Buddha bowl with tofu and greens" class="card-image" loading="lazy">
+        <div class="card-content">
+          <h3>Buddha Bowl</h3>
+          <p>Marinated tofu over brown rice, mixed greens, shredded carrots, and a sesame‑ginger dressing.</p>
+        </div>
+      </article>
+      <article class="card animate">
+        <img src="https://picsum.photos/600/400?food=9" alt="Fresh fruit salad with mint" class="card-image" loading="lazy">
+        <div class="card-content">
+          <h3>Seasonal Fruit Salad</h3>
+          <p>A vibrant mix of berries, citrus, and tropical fruits tossed with fresh mint leaves.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="customization" class="custom-section" role="region" aria-labelledby="custom-title">
+    <h2 class="section-title animate" id="custom-title">Customize Your Meal</h2>
+    <div class="filter-bar">
+      <button class="button button-secondary filter-btn" data-filter="all" aria-pressed="true">All</button>
+      <button class="button button-secondary filter-btn" data-filter="vegan" aria-pressed="false">Vegan</button>
+      <button class="button button-secondary filter-btn" data-filter="gluten-free" aria-pressed="false">Gluten‑Free</button>
+      <button class="button button-secondary filter-btn" data-filter="high-protein" aria-pressed="false">High‑Protein</button>
+    </div>
+    <div class="container gallery-grid">
+      <article class="card filter-item animate" data-category="vegan">
+        <img src="https://picsum.photos/600/400?food=10" alt="Vegan cauliflower steak with chimichurri" class="card-image" loading="lazy">
+        <div class="card-content"><h3>Cauliflower Steak</h3><p>Grilled cauliflower topped with vibrant chimichurri sauce.</p></div>
+      </article>
+      <article class="card filter-item animate" data-category="gluten-free">
+        <img src="https://picsum.photos/600/400?food=11" alt="Gluten‑free zucchini noodles with pesto" class="card-image" loading="lazy">
+        <div class="card-content"><h3>Zucchini Noodles</h3><p>Spiralized zucchini tossed in fresh basil pesto.</p></div>
+      </article>
+      <article class="card filter-item animate" data-category="high-protein">
+        <img src="https://picsum.photos/600/400?food=12" alt="Turkey meatballs with quinoa" class="card-image" loading="lazy">
+        <div class="card-content"><h3>Turkey Meatballs</h3><p>Lean turkey meatballs served over fluffy quinoa.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials-section" role="region" aria-labelledby="testimony-title">
+    <h2 class="section-title animate" id="testimony-title">What Our Customers Say</h2>
+    <div class="container testimonials-grid">
+      <article class="card animate">
+        <div class="card-content">
+          <p>“The meals are always fresh and full of flavor. I love knowing exactly where my food comes from!”</p>
+          <p><strong>— Maya L.</strong></p>
+        </div>
+      </article>
+      <article class="card animate">
+        <div class="card-content">
+          <p>“Healthy Eats has made healthy eating so convenient. The delivery is always on time and the packaging is eco‑friendly.”</p>
+          <p><strong>— Carlos M.</strong></p>
+        </div>
+      </article>
+      <article class="card animate">
+        <div class="card-content">
+          <p>“I appreciate the variety of options, especially the vegan and gluten‑free meals. They never compromise on taste.”</p>
+          <p><strong>— Aisha K.</strong></p>
+        </div>
+      </article>
+      <article class="card animate">
+        <div class="card-content">
+          <p>“The weekly recipes in the newsletter inspire me to cook more at home. Great community!”</p>
+          <p><strong>— Jonathan R.</strong></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section" role="region" aria-labelledby="contact-title">
+    <h2 class="section-title animate" id="contact-title">Join Our Newsletter</h2>
+    <p class="section-intro" style="text-align:center;margin-bottom:var(--space-4);">Weekly recipes, discounts, and wellness tips delivered to your inbox.</p>
+    <form id="newsletter-form" class="newsletter-form" novalidate>
+      <label for="email" class="visually-hidden">Email address</label>
+      <input type="email" id="email" class="input" placeholder="you@example.com" required aria-required="true" aria-describedby="email-error">
+      <button type="submit" class="button button-primary">Subscribe</button>
+    </form>
+    <p id="form-message" class="form-message" aria-live="polite"></p>
+  </section>
+
+  <footer id="footer" class="footer-section">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>Healthy Eats</h3>
+        <p>© 2026 Healthy Eats. All rights reserved.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--space-4);justify-content:center;">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#customization">Customize</a></li>
+          <li><a href="#contact">Newsletter</a></li>
+        </ul>
+      </nav>
+      <div class="footer-social" style="display:flex;gap:var(--space-3);justify-content:center;">
+        <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+        <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="https://unpkg.com/lucide@0.263.1/dist/lucide.min.js"></script>
+<script>
+(() => {
+  const navToggle=document.getElementById('nav-toggle');
+  const navMenu=document.getElementById('nav-menu');
+  navToggle.addEventListener('click',()=> {
+    const expanded=navToggle.getAttribute('aria-expanded')==='true';
+    navToggle.setAttribute('aria-expanded',!expanded);
+  });
+  // Filter functionality
+  const filterButtons=document.querySelectorAll('.filter-btn');
+  const items=document.querySelectorAll('.filter-item');
+  filterButtons.forEach(btn=>{
+    btn.addEventListener('click',()=> {
+      const filter=btn.getAttribute('data-filter');
+      const isAll=filter==='all';
+      filterButtons.forEach(b=>b.setAttribute('aria-pressed','false'));
+      btn.setAttribute('aria-pressed','true');
+      items.forEach(item=>{
+        const categories=item.dataset.category.split(' ');
+        if(isAll||categories.includes(filter)){
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  });
+  // Form validation
+  const form=document.getElementById('newsletter-form');
+  const emailInput=document.getElementById('email');
+  const messageEl=document.getElementById('form-message');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const email=emailInput.value.trim();
+    const regex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(regex.test(email)){
+      messageEl.textContent='Thank you! 🎉 You’ll hear from us soon.';
+      messageEl.className='form-message success';
+      emailInput.value='';
+    } else {
+      messageEl.textContent='Please enter a valid email address.';
+      messageEl.className='form-message error';
+    }
+  });
+  // Intersection Observer for entrance animations
+  const observer=new IntersectionObserver((entries)=> {
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('animate-in');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.animate').forEach(el=>observer.observe(el));
+  // Initial hero content animation
+  document.querySelector('.hero-content').classList.add('animate-in');
+  // Load Lucide icons
+  lucide.createIcons();
+})();
+</script>
+</body>
+</html>
